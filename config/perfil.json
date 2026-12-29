@@ -1,0 +1,32 @@
+{
+  "titulos": [
+    "Ingeniería de Sistemas"
+  ],
+  "nucleo_basico_conocimiento": [
+    "Ingeniería de Sistemas, Telemática y Afines"
+  ],
+  "posgrados_en_curso": [
+    "Especialización en Inteligencia Artificial"
+  ],
+  "tarjeta_profesional": true,
+  "fecha_expedicion_tarjeta_profesional": "2025-10-07",
+  "fecha_inicio_experiencia_profesional": "2025-10-07",
+  "fecha_inicio_experiencia_tecnologica_ti": "2021-01-25",
+  "areas_experiencia": [
+    "Desarrollo de software (.NET / Python)",
+    "Bases de datos Oracle",
+    "Pruebas funcionales y documentación TI",
+    "Gestión de proyectos TI"
+  ],
+  "palabras_clave_busqueda": [
+    "sistemas",
+    "informatica",
+    "software",
+    "tecnologia"
+  ],
+  "filtros_duros": {
+    "ciudades_permitidas": ["bogota", "soacha", "cundinamarca"],
+    "salario_minimo_cop": 4500000,
+    "niveles_permitidos": ["profesional", "docente"]
+  }
+}
