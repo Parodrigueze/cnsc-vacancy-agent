@@ -1,4 +1,5 @@
 import time
+from datetime import date
 from extractor import cargar_perfil, extraer_vacantes_filtradas
 from evaluator import evaluar_vacante
 from storage import cargar_opecs_vistas, guardar_opecs_vistas
@@ -29,10 +30,6 @@ def ejecutar_pipeline() -> None:
 
     print(f"Total filtradas: {len(vacantes)} | Nuevas por evaluar: {len(nuevas)}")
 
-    if not nuevas:
-        print("Sin vacantes nuevas hoy.")
-        return
-
     encontradas = 0
     for v in nuevas:
         res = evaluar_vacante(v, perfil)
@@ -48,7 +45,20 @@ def ejecutar_pipeline() -> None:
 
         time.sleep(2)
 
-    guardar_opecs_vistas(vistas)
+    if nuevas:
+        guardar_opecs_vistas(vistas)
+
+    # Reporte semanal de estado cada lunes (0 = lunes)
+    if date.today().weekday() == 0:
+        resumen = (
+            f"✅ <b>Reporte semanal — Agente CNSC activo</b>\n"
+            f"• Vacantes filtradas hoy: {len(vacantes)}\n"
+            f"• Nuevas evaluadas hoy: {len(nuevas)}\n"
+            f"• Alertas enviadas hoy: {encontradas}\n"
+            f"• Total histórico rastreado: {len(vistas)} OPEC"
+        )
+        enviar_alerta_telegram(resumen)
+
     print(f"Pipeline finalizado. Alertas enviadas: {encontradas}")
 
 
