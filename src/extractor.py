@@ -39,7 +39,7 @@ def cumple_ubicacion(vacantes: list[dict], ciudades_permitidas: list[str]) -> li
     return list(set(coincidencias))
 
 
-def extraer_vacantes_filtradas(perfil: dict[str, Any], max_paginas: int = 3, page_size: int = 50) -> list[dict[str, Any]]:
+def extraer_vacantes_filtradas(perfil: dict[str, Any], max_paginas: int = 5, page_size: int = 50) -> list[dict[str, Any]]:
     filtros = perfil["filtros_duros"]
     salario_min = filtros["salario_minimo_cop"]
     niveles_ok = [normalizar(n) for n in filtros["niveles_permitidos"]]
@@ -72,14 +72,17 @@ def extraer_vacantes_filtradas(perfil: dict[str, Any], max_paginas: int = 3, pag
                 if empleo.get("concursoAscenso") or empleo.get("condicionDiscapacidad"):
                     continue
 
-                # 2. Filtro de salario
-                salario = empleo.get("asignacionSalarial") or 0
-                if salario < salario_min:
+                # 2. Filtro de nivel jerárquico
+                nivel = normalizar((empleo.get("gradoNivel") or {}).get("nivelNombre", ""))
+                denominacion = normalizar((empleo.get("denominacion") or {}).get("nombre", ""))
+                es_docente = "docente" in nivel or "docente" in denominacion
+
+                if not es_docente and not any(n in nivel for n in niveles_ok):
                     continue
 
-                # 3. Filtro de nivel jerárquico
-                nivel = normalizar((empleo.get("gradoNivel") or {}).get("nivelNombre", ""))
-                if not any(n in nivel for n in niveles_ok):
+                # 3. Filtro de salario (se omite para docentes por escalafón inicial)
+                salario = empleo.get("asignacionSalarial") or 0
+                if not es_docente and salario < salario_min:
                     continue
 
                 # 4. Filtro geográfico
